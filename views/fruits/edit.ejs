@@ -10,14 +10,18 @@
 <body>
     <%- include('../partials/nav.ejs') %>
     <h1> Edit a Fruit</h1>
-<form action="/fruits/<%= fruit._id %>/edit" method="POST">
+<form action="/fruits/<%= fruit._id %>?_method=PUT" method="POST">
 <label for="name">Fruit Name:</label>
-<input type="text" id="name" name="name" required>
+<input type="text" id="name" name="name" value="<%= fruit.name %>" required>
 
 <label for="image">Image URL:</label>
-<input type="url" id="image" name="image" required>
+<input type="url" id="image" name="image" value="<%= fruit.image %>">
 <div>
-    <input type="checkbox" id="isReady" name="isReadyToEat">
+     <% if (fruit.isReadyToEat === true) { %>
+         <input type="checkbox" id="isReady" name="isReadyToEat" cheched> 
+        <% } else { %>
+         <input type="checkbox" id="isReady" name="isReadyToEat">
+     <% } %>
     <label for="isReady">Ready to eat? </label>
 </div>
 
